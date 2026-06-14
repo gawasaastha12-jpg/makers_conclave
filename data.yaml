@@ -1,0 +1,7 @@
+path: C:\Users\Aastha\OneDrive\Desktop\makers_conclave
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['microplastic']
