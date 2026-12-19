@@ -24,12 +24,12 @@ Notes on these numbers:
 
 ## Dataset
 
-- Images were downloaded from Kaggle in June 2026. I did not record the Kaggle page, author, or licence and cannot verify them now.
-- The data was exported through Roboflow (workspace `aastha-gawas`; link in `README.dataset.txt`: [https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc](https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc)), `v2`, `2026-06-14`, `1,149` images, resized to `640x640` (stretch), no augmentation.
-- Class: `microplastic` (`nc: 1` in `data.yaml`).
-- Split sizes: `853` train / `241` validation (`1,752` instances) / `55` test (`77` labelled particles, `1` background-only image).
-- I do not know who made the labels or the `853 / 241 / 55` split. I did not check the labels.
-- Checks I ran: no overlapping filenames and no byte-identical images across `train`, `valid`, and `test`. Near-duplicates were not checked.
+- **Not included in this repository:** The dataset images and labels are not included because the original dataset's licence could not be verified. The weights and logs in `results/` were trained on that data, whose licence is unverified.
+- **Provenance:** I downloaded the images from Kaggle in June 2026, did not record the Kaggle page, author, or licence, and cannot verify them now. The data was exported through Roboflow (workspace `aastha-gawas`; link in `README.dataset.txt`: [https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc](https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc)), `v2`, `2026-06-14`, `1,149` images, resized to `640x640` (stretch), no augmentation.
+- **Dimensions:** The pre-export images were predominantly `563x537` (`573` of `577` pre-export `train/` images and all `204` `valid/` images; `4` in `train/` were `353x336`) and were stretched to `640x640` in the Roboflow YOLOv5 export.
+- **Class & expected split sizes:** Single class `microplastic` (`nc: 1` in `data.yaml`). Expected split sizes when placed locally: `853` train / `241` validation (`1,752` instances) / `55` test (`77` labelled boxes, `1` background-only image).
+- **Labels & split origin:** I do not know who made the labels or the `853 / 241 / 55` split, and I did not check the labels.
+- **Overlap checks:** Checks run across the local `train/images`, `valid/images`, and `test/images` splits found `0` overlapping filenames and `0` byte-identical (SHA-256) images across splits. Near-duplicates were not checked.
 
 ## Reproduce
 
@@ -42,30 +42,37 @@ Environment used for training and test evaluation:
 - PyTorch `2.12.0.dev20260408+cu128` (CUDA 12.8)
 - GPU: `NVIDIA GeForce RTX 5050 Laptop GPU` (8151 MiB)
 
-Install the YOLOv5 dependencies from the repository root:
+Install the YOLOv5 dependencies from the repository root (does not require dataset folders):
 
 ```bash
 pip install -r yolov5/requirements.txt
 ```
 
-Install CUDA-compatible PyTorch if not already present (for CUDA 12.8):
+Install CUDA-compatible PyTorch if not already present (for CUDA 12.8; does not require dataset folders):
 
 ```bash
 pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
 ```
 
-### Training
+### Data Layout Required Locally
 
-Exact training command corresponding to `results/opt.yaml` (run from `yolov5/`):
+Before running training or evaluation, obtain the dataset images yourself and place them under `train/images`, `valid/images`, and `test/images` with YOLO labels in the matching `train/labels`, `valid/labels`, and `test/labels` folders, exactly as `data.yaml` expects:
+- `train/images` & `train/labels`: `853` images
+- `valid/images` & `valid/labels`: `241` images
+- `test/images` & `test/labels`: `55` images (`77` labelled boxes)
+
+### Training (requires local dataset folders)
+
+Exact training command corresponding to `results/opt.yaml` (run from `yolov5/`; requires `train/` and `valid/` locally):
 
 ```bash
 cd yolov5
 python train.py --img 640 --batch 8 --epochs 100 --data ../data.yaml --weights yolov5s.pt --device 0 --workers 0
 ```
 
-### Test Evaluation
+### Test Evaluation (requires local `test/` folder)
 
-Run from `yolov5/` (warm-up and timed runs saved in `results/test_eval.txt`):
+Run from `yolov5/` (requires `test/images` and `test/labels` locally; warm-up and timed runs saved in `results/test_eval.txt`):
 
 ```bash
 cd yolov5
@@ -74,15 +81,15 @@ python val.py --weights ../results/best.pt --data ../data.yaml --task test --img
 
 Note: YOLOv5's `plot_images` helper raises an `AttributeError` (`'numpy.ndarray' object has no attribute 'save'`) in this environment when saving batch preview images; it is a known YOLOv5/numpy issue and does not affect the evaluation metrics.
 
-### Inference
+### Inference (works with `results/best.pt` alone; no training dataset needed)
 
 Run from `yolov5/` using the saved checkpoint `../results/best.pt`:
 
-On the test images:
+On your own images or a folder (or `../test/images` if you have placed the test split locally):
 
 ```bash
 cd yolov5
-python detect.py --weights ../results/best.pt --source ../test/images --device 0 --conf 0.25
+python detect.py --weights ../results/best.pt --source path/to/images --device 0 --conf 0.25
 ```
 
 On a webcam:
@@ -101,14 +108,14 @@ python detect.py --weights ../results/best.pt --source 0 --device 0 --conf 0.25
 
 ## History
 
-- **June 2026:** Original training run documented in the initial README; the original weights and run files were later lost and cannot be re-verified.
+- **14 Jun 2026 (`7339a2f`):** Initial commit included the dataset images and labels (`train/`, `valid/`, `test/`). Original June 2026 training run weights and logs were later lost and cannot be re-verified.
 - **17 Dec 2026:** Retrained from scratch with the same dataset and settings (100 epochs, epochs `0`–`99` in `results/results.csv`, 640 px, batch 8, `yolov5s.pt` COCO weights; 0.941 hours), saving `results/best.pt`, `results/opt.yaml`, and `results/results.csv`.
-- **19 Dec 2026:** Updated `data.yaml` to use a relative `path: ..`, ran warm-up plus three timed test evaluations into `results/test_eval.txt`, and updated `README.md`.
+- **19 Dec 2026:** Updated `data.yaml` to use a relative `path: ..`, ran warm-up plus three timed test evaluations into `results/test_eval.txt`, and removed the `train/`, `valid/`, and `test/` dataset folders from git tracking (via `git rm --cached` and `.gitignore`) because the dataset's original licence is unverified.
 
 ## Licences
 
 - **YOLOv5 (`yolov5/`):** GNU Affero General Public License v3.0 (`AGPL-3.0`, Ultralytics; see `yolov5/LICENSE`).
-- **Dataset:** The dataset licence is unverified. The image folders (`train/`, `valid/`, `test/`) are included for reproducibility only; if you are the original author, contact me.
+- **Dataset & trained weights:** The original dataset's licence is unverified, so the image and label folders are not distributed in this repository. The weights and logs in `results/` were trained on that data, whose licence is unverified; if you are the original dataset author and have concerns, please contact me.
 
 ## Project Report
 
