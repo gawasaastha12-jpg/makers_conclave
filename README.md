@@ -26,7 +26,7 @@ Notes on these numbers:
 
 - **Not included in this repository:** The dataset images and labels are not included because the original dataset's licence could not be verified. The weights and logs in `results/` were trained on that data, whose licence is unverified.
 - **Provenance:** I downloaded the images from Kaggle in June 2026, did not record the Kaggle page, author, or licence, and cannot verify them now. The data was exported through Roboflow (workspace `aastha-gawas`; link in `README.dataset.txt`: [https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc](https://universe.roboflow.com/aastha-gawas/microplastic-in-water-dataset-ttrfw-jihsc)), `v2`, `2026-06-14`, `1,149` images, resized to `640x640` (stretch), no augmentation.
-- **Dimensions:** The pre-export images were predominantly `563x537` (`573` of `577` pre-export `train/` images and all `204` `valid/` images; `4` in `train/` were `353x336`) and were stretched to `640x640` in the Roboflow YOLOv5 export.
+- **Dimensions:** Pre-export sizes are known only for the `781` images where an unresized copy was kept (`573` of `577` in `train/` and all `204` in `valid/` at `563x537`, plus `4` in `train/` at `353x336`), and not for the other `train`/`valid` images or the `test` images; all `1,149` images in the Roboflow YOLOv5 export are `640x640` (stretched).
 - **Class & expected split sizes:** Single class `microplastic` (`nc: 1` in `data.yaml`). Expected split sizes when placed locally: `853` train / `241` validation (`1,752` instances) / `55` test (`77` labelled boxes, `1` background-only image).
 - **Labels & split origin:** I do not know who made the labels or the `853 / 241 / 55` split, and I did not check the labels.
 - **Overlap checks:** Checks run across the local `train/images`, `valid/images`, and `test/images` splits found `0` overlapping filenames and `0` byte-identical (SHA-256) images across splits. Near-duplicates were not checked.
@@ -35,7 +35,7 @@ Notes on these numbers:
 
 ### Environment & Installation
 
-`yolov5/` is vendored in this repository, so do not clone `ultralytics/yolov5` separately.
+`yolov5/` is vendored in this repository, so do not clone `ultralytics/yolov5` separately. The vendored YOLOv5 has one local patch in `yolov5/train.py` (`intersect_dicts`), added so training runs with the installed `ultralytics` (`8.4.244`) / Python `3.14` setup; it does not change losses, optimizer, data loading, or augmentation.
 
 Environment used for training and test evaluation:
 - Python `3.14.5`
