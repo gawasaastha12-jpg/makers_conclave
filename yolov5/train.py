@@ -102,6 +102,11 @@ WORLD_SIZE = int(os.getenv("WORLD_SIZE", 1))
 GIT_INFO = check_git_info()
 
 
+# Local compatibility patch, 2026-12-19, for the installed ultralytics version. Modified from the Ultralytics YOLOv5 release (AGPL-3.0).
+def intersect_dicts(da, db, exclude=()):
+    return {k: v for k, v in da.items() if k in db and all(x not in k for x in exclude) and v.shape == db[k].shape}
+
+
 def train(hyp, opt, device, callbacks):
     """Train a YOLOv5 model on a custom dataset using specified hyperparameters, options, and device, managing datasets,
     model architecture, loss computation, and optimizer steps.
