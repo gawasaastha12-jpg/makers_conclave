@@ -1,0 +1,123 @@
+Date: 2026-12-19 17:12 +05:30
+Command: python val.py --weights ../results/best.pt --data ../data.yaml --task test --img 640 --name test_eval 2>&1 | Tee-Object ../results/test_eval.txt
+Environment: YOLOv5 2026-12-17 Python-3.14.5 torch-2.12.0.dev20260408+cu128 CUDA:0 (NVIDIA GeForce RTX 5050 Laptop GPU, 8151MiB)
+Note: The plot_images AttributeError ('numpy.ndarray' object has no attribute 'save') is a known YOLOv5/numpy issue and does not affect the metrics.
+
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+[34m[1mval: [0mdata=../data.yaml, weights=['../results/best.pt'], batch_size=32, imgsz=640, conf_thres=0.001, iou_thres=0.6, max_det=300, task=test, device=, workers=8, single_cls=False, augment=False, verbose=False, save_txt=False, save_hybrid=False, save_conf=False, save_json=False, project=runs\val, name=test_eval, exist_ok=False, half=False, dnn=False
+YOLOv5  2026-12-17 Python-3.14.5 torch-2.12.0.dev20260408+cu128 CUDA:0 (NVIDIA GeForce RTX 5050 Laptop GPU, 8151MiB)
+
+Fusing layers... 
+Model summary: 157 layers, 7012822 parameters, 0 gradients, 15.8 GFLOPs
+
+[34m[1mtest: [0mScanning C:\Projects\makers_conclave\test\labels.cache... 55 images, 1 backgrounds, 0 corrupt: 100%|██████████| 55/55 [00:00<?, ?it/s]
+[34m[1mtest: [0mScanning C:\Projects\makers_conclave\test\labels.cache... 55 images, 1 backgrounds, 0 corrupt: 100%|██████████| 55/55 [00:00<?, ?it/s]
+
+                 Class     Images  Instances          P          R      mAP50   mAP50-95:   0%|          | 0/2 [00:00<?, ?it/s]ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error reading from C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+ERROR Error writing to C:\Users\Aastha\AppData\Roaming\Ultralytics\settings.json: [Errno 13] Permission denied: 'C:\\Users\\Aastha\\AppData\\Roaming\\Ultralytics\\settings.json'
+
+                 Class     Images  Instances          P          R      mAP50   mAP50-95:  50%|█████     | 1/2 [00:27<00:27, 27.78s/it]Exception in thread Thread-2 (plot_images):
+Traceback (most recent call last):
+  File "C:\Python314\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\makers_conclave\yolov5\utils\plots.py", line 196, in plot_images
+    annotator.im.save(fname)  # save
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'save'. Did you mean: 'ravel'?
+Exception in thread Thread-3 (plot_images):
+Traceback (most recent call last):
+  File "C:\Python314\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\makers_conclave\yolov5\utils\plots.py", line 196, in plot_images
+    annotator.im.save(fname)  # save
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'save'. Did you mean: 'ravel'?
+
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 2/2 [00:29<00:00, 12.58s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 2/2 [00:29<00:00, 14.86s/it]
+                   all         55         77      0.648      0.688      0.645      0.445
+Speed: 6.8ms pre-process, 50.9ms inference, 12.5ms NMS per image at shape (32, 3, 640, 640)
+Exception in thread Thread-4 (plot_images):
+Traceback (most recent call last):
+  File "C:\Python314\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\makers_conclave\yolov5\utils\plots.py", line 196, in plot_images
+    annotator.im.save(fname)  # save
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'save'. Did you mean: 'ravel'?
+Exception in thread Thread-5 (plot_images):
+Traceback (most recent call last):
+  File "C:\Python314\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\makers_conclave\yolov5\utils\plots.py", line 196, in plot_images
+    annotator.im.save(fname)  # save
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'save'. Did you mean: 'ravel'?
+Results saved to [1mruns\val\test_eval3[0m
